@@ -1,0 +1,6 @@
+{
+  "name": "Yemeni Restaurant",
+  "description": "Authentic Yemeni restaurant in Scheveningen / Den Haag and Rotterdam, Netherlands. Generous hospitality, slow-cooked mandi, fragrant rice, and traditional stews.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

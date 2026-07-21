@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-terracotta: #EF5B4C;
+    --color-terracotta-dark: #D8483A;
+    --color-burgundy: #6B302A;
+    --color-coffee: #3A241F;
+    --color-cream: #F7F1E8;
+    --color-cream-light: #FCF8F3;
+    --color-sand: #D8BA91;
+    --color-sand-light: #EFE4D3;
+    --color-saffron: #D69A36;
+    --color-charcoal: #211D1A;
+    --color-charcoal-light: #2E2925;
+  }
+}
+
+@theme {
+  --color-terracotta: #EF5B4C;
+  --color-terracotta-hover: #D8483A;
+  --color-burgundy: #6B302A;
+  --color-coffee: #3A241F;
+  --color-cream: #F7F1E8;
+  --color-cream-light: #FCF8F3;
+  --color-sand: #D8BA91;
+  --color-saffron: #D69A36;
+  --color-charcoal: #211D1A;
+
+  --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'DM Sans', system-ui, sans-serif;
+  --font-arabic: 'Noto Kufi Arabic', 'Noto Sans Arabic', sans-serif;
+}
+
+/* Custom Smooth Scrolling & Focus Styles */
+html {
+  scroll-behavior: smooth;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* RTL Support Styles */
+[dir="rtl"] {
+  text-align: right;
+}
+
+/* Custom Scrollbar for Menu Categories */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Selection style */
+::selection {
+  background-color: #EF5B4C;
+  color: #FFFFFF;
+}
