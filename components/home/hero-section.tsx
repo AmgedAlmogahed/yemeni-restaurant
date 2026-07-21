@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useLanguage } from '@/lib/i18n/language-context';
@@ -8,9 +8,27 @@ import { BRANCHES } from '@/lib/data/restaurant-data';
 import { Calendar, UtensilsCrossed, MapPin, ChevronRight, Award, ShieldCheck } from 'lucide-react';
 import { YemeniOrnament } from '@/components/ui/yemeni-ornament';
 
-export const HeroSection: React.FC = () => {
+interface HeroSectionProps {
+  initialBranch?: 'scheveningen' | 'rotterdam';
+  onBranchChange?: (branch: 'scheveningen' | 'rotterdam') => void;
+}
+
+export const HeroSection: React.FC<HeroSectionProps> = ({ initialBranch = 'scheveningen', onBranchChange }) => {
   const { language, t, tObj } = useLanguage();
-  const [selectedBranch, setSelectedBranch] = useState<'scheveningen' | 'rotterdam'>('scheveningen');
+  const [selectedBranch, setSelectedBranch] = useState<'scheveningen' | 'rotterdam'>(initialBranch);
+
+  useEffect(() => {
+    if (initialBranch) {
+      setSelectedBranch(initialBranch);
+    }
+  }, [initialBranch]);
+
+  const handleBranchSelect = (branch: 'scheveningen' | 'rotterdam') => {
+    setSelectedBranch(branch);
+    if (onBranchChange) {
+      onBranchChange(branch);
+    }
+  };
 
   const branch = BRANCHES[selectedBranch];
 
@@ -70,7 +88,7 @@ export const HeroSection: React.FC = () => {
             {tObj({ nl: 'Kies vestiging:', en: 'Select Location:', ar: 'اختر الفرع:' })}
           </span>
           <button
-            onClick={() => setSelectedBranch('scheveningen')}
+            onClick={() => handleBranchSelect('scheveningen')}
             className={`flex-1 flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
               selectedBranch === 'scheveningen'
                 ? 'bg-terracotta text-white shadow-md'
@@ -81,7 +99,7 @@ export const HeroSection: React.FC = () => {
             <span>Scheveningen</span>
           </button>
           <button
-            onClick={() => setSelectedBranch('rotterdam')}
+            onClick={() => handleBranchSelect('rotterdam')}
             className={`flex-1 flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
               selectedBranch === 'rotterdam'
                 ? 'bg-terracotta text-white shadow-md'
